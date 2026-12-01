@@ -1,0 +1,4 @@
+B09 feasible m 16 count 137
+B09 feasible m 17 count 155
+B09 feasible m 22 count 380
+B09: LP [.45,.85]; exact DP m=1..22 PASS

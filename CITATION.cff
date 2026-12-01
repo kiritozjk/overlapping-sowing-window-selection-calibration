@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the versioned research note and reproducibility package."
+title: "Selection calibration and exact feasible outcomes for overlapping dry-spell windows"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/overlapping-sowing-window-selection-calibration"
+abstract: "Sharp 45% to 85% selected-date success at 65% reported average under exact coordinatewise calibration, using same overlapping 21-day rainfall trajectories. General exact feasible success patterns: internal failure runs at least 15 days for 21-day windows excluding 7-day dry spells. Linear programs with physically realizable outcomes and exact DP checks. Selection calibration is established; new candidate contribution is exact dry-spell trajectory constraints. No empirical or global priority claim."

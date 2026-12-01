@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\begin{document}
+\title{Selection calibration and exact feasible outcomes for overlapping dry-spell windows}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\maketitle
+\begin{abstract}
+Marginally calibrated probabilities for separate candidate sowing dates need not calibrate the date selected by maximum predicted success probability. For two adjacent 21-day windows and the event of no seven-day dry spell, we give sharp success bounds 45\%--85\% at average recommended probability 65\%, even with identical unconditional joint observations. We characterize exactly the feasible binary success strings for arbitrary numbers of consecutive candidates: internal failure runs must have length at least 15. This extends the interval characterization for up to 16 candidates and yields finite linear programs for sharp selected-date success bounds under marginal calibration and common-trajectory constraints.
+\end{abstract}
+
+\section{Motivation and a sharp example}
+A candidate day is successful in the limited meteorological sense that its forward 21-day window contains no run of seven dry days, where daily rainfall at most 2 mm is dry. The definition is motivated by \cite{kolstad}; it is not a crop establishment model. Let \(Y_i\) denote success of candidate \(i\). Consider two consecutive dates and the deterministic maximum-probability selection rule. Two equally likely forecast types report \((.6,.5)\) and \((.6,.7)\). The mean selected reported probability is .65.
+
+Each type represents ten cases. In order \(00,01,10,11\) for \((Y_1,Y_2)\), let the observed counts be:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Forecast & Selected & Law A & Law B\\
+\midrule
+\((.6,.5)\)&1&(3,5,2,0)&(0,0,5,5)\\
+\((.6,.7)\)&2&(0,0,3,7)&(3,5,0,2)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both laws satisfy exact calibration separately by date and probability level. The first date succeeds in 12 of 20 cases; the second in 5 of 10 and 7 of 10 at its two forecast levels. Both unconditional joint outcome counts are \((3,5,5,7)\). Yet the selected-date success counts are 9 and 17. Given the constraints, at least 2 and at most 10 first-date successes can lie in its selected type; the second-date selected successes are fixed at 7. Thus the attainable selected probability is exactly \([.45,.85]\), including all intermediate population mixtures. 
+
+All four outcomes are physically realizable on a 22-day trajectory: use otherwise 5 mm wet days, optionally set days 1--7 dry to make candidate 1 fail, and optionally set days 16--22 dry to make candidate 2 fail. Each isolated block is seen for only six days by the other window. Using this same canonical mapping in both laws ensures identical unconditional trajectory distributions, not just identical joint outcomes. Marginal calibration and a common trajectory structure do not ensure calibration after selection.
+
+\section{Exact feasible success patterns}
+Let there be \(m\) consecutive candidate days, window width \(W=21\), dry run length \(K=7\), and \(L=W-K+1=15\). A complete dry run starting at day \(t\) excludes exactly the candidate interval \([t-L+1,t]\cap[1,m]\). Denote success by 1 and failure by 0.
+
+\begin{theorem}
+For arbitrary \(m\geq1\), a binary success string is realizable by one rainfall trajectory if and only if every internal maximal zero run (between two one runs) has length at least \(L\). The conclusion holds for general fixed \(W,K\) with \(L=W-K+1\geq K\).
+\end{theorem}
+\begin{proof}
+Each failed date lies in an exclusion interval produced by a \(K\)-day dry block. If a connected component of the union of exclusion intervals is internal, none of its constituent nonempty intervals is clipped by either boundary. Each has length \(L\), proving necessity.
+
+For sufficiency, choose the desired zero components \([a,b]\). For an internal component put a continuous dry segment with \(K\)-window starts \([a+L-1,b]\); this interval is nonempty by hypothesis. For a prefix component \([1,b]\), use starts \([1,b]\); for a suffix component \([a,m]\), use starts \([a+L-1,m+L-1]\). In each case set the days from the first selected start through the last selected start plus \(K-1\) dry. The union of excluded candidate intervals is precisely the desired component after clipping. All segments lie in days \(1,\ldots,m+W-1\). For consecutive zero components separated by at least one successful day, the next segment's first day minus the previous segment's last day is at least \(2+L-K\geq2\). Thus a wet day separates them, preventing new dry blocks spanning two components. Set every remaining day wet. The all-zero and all-one strings are realized by all-dry and all-wet trajectories. This proves sufficiency.
+\end{proof}
+Consequently for \(m\leq L+1=16\) the success set is a contiguous interval or empty. The threshold is sharp: at \(m=17\), one seven-day dry run starting on day 16 makes only candidates 1 and 17 successful. The all-length statement also provides an explicit admissible state space for larger \(m\).
+
+\section{Coherent reported probabilities}
+When \(m\leq16\), a vector \(p=(p_1,\ldots,p_m)\) arises from one common trajectory distribution iff \(0\leq p_i\leq1\) and
+\[
+ p_1+\sum_{i=2}^m(p_i-p_{i-1})_+\leq1.
+\]
+Necessity: each success interval has only one start; an upward change in its marginal coverage requires at least the upward increment of newly started mass. Sufficiency: at day one start mass \(p_1\); at each subsequent increase start its increment, and at each decrease end the corresponding mass of currently active intervals. End remaining mass at the last day. The total mass started is the displayed positive variation; assign the remaining mass to the empty set. By the preceding theorem every interval can be realized. For example \((.7,.3,.7)\) is incoherent because the mass requirement is 1.1. This is the interval-vector convex hull in a dry-spell setting, not a claim to introduce that polytope \cite{interval}.
+
+\section{Sharp selection bounds under calibration}
+Let finite forecast types \(s\) have known weights \(h_s\), probabilities \(p_{si}\), and fixed selection rule \(D(s)\). Let \(\mathcal A\) be the set of feasible success sets in the theorem. Use variables \(x_{sI}\geq0\), the mass of type \(s\) with success set \(I\in\mathcal A\). Exact coordinatewise calibration imposes
+\begin{align*}
+ \sum_{I\in\mathcal A}x_{sI}&=h_s,\\
+ \sum_{s:p_{si}=v}\sum_{I\ni i}x_{sI}
+ &=v\sum_{s:p_{si}=v}h_s,\qquad\text{for each }i,v.
+\end{align*}
+Minimize and maximize \(\sum_{s,I}x_{sI}\mathbf1\{D(s)\in I\}\). The resulting endpoints are sharp because every admissible outcome has a canonical trajectory realization and every feasible mass assignment defines a joint population law. Infeasibility must be reported rather than silently changing constraints. Optional unconditional outcome frequencies can be added as linear constraints. The method distinguishes population identification from sampling uncertainty. For \(m=16\) there are 137 states (including empty). The all-length feasible set can be generated by ordered one runs separated by at least 15 zeros; explicit enumeration may be expensive for large \(m\).
+
+\section{Reproduction and empirical scope}
+An independent day-by-day dynamic program tracks the current dry run length capped at seven and the bit mask of excluded dates. It exactly matches the theorem's state set for \(m=1,\ldots,22\) (137 at 16, 155 at 17, 380 at 22). An independent LP reproduces the two-date bounds. The proof supplies exact endpoints, the numerical LP is a check.
+
+Selection calibration and robust decisions under weaker calibration are established concepts \cite{mm,kiyani}. Our candidate contribution is the exact trajectory-imposed feasible set and resulting selection bounds for overlapping dry-spell windows. A bounded screen found related forecast decision work, not the exact pattern characterization. The example is synthetic.
+
+For Australian hindcast validation, predefine a region, three candidate dates, common 21-day windows and the selection rule. Train thresholds and calibration on past years only. Compare datewise and selected reliability with year-block uncertainty on held-out years. Report selection frequencies, realized disagreements, and LP bounds with and without trajectory constraints. If discrepancies are smaller than a preregistered practical threshold and constraints add no diagnostic value, a standalone applied paper is not justified. No hindcast experiment has been performed.
+\paragraph{Attribution and scope.} Jingkun Zhang is the accountable human author. Astra contributed research direction, constructions or computational leads; ChatGPT independently developed and checked the arguments and prepared the note. AI collaborators are not scholarly authors. This research note has undergone internal mathematical and computational checks, not external peer review or exhaustive priority certification. Original scholarly material is licensed CC BY 4.0 and original code MIT, to the extent of rights held. No third-party materials are relicensed.
+\begingroup\small\begin{thebibliography}{9}
+\bibitem{kolstad} E. W. Kolstad, R. Barimalala and D. J. Parker, Skilful subseasonal forecasts of dry spells: a case study for Malawi, Clim. Dyn. (2025), \href{https://doi.org/10.1007/s00382-025-07920-4}{doi:10.1007/s00382-025-07920-4}.
+\bibitem{mm} H. B. McMahan and O. Muralidharan, On calibrated predictions for auction selection mechanisms (2012), \href{https://arxiv.org/abs/1211.3955}{arXiv:1211.3955}.
+\bibitem{kiyani} S. Kiyani, H. Hassani, G. Pappas and A. Roth, Robust decision making with partially calibrated forecasts, \href{https://arxiv.org/abs/2510.23471}{arXiv:2510.23471}.
+\bibitem{interval} M. Beck, J. De Silva, G. Dorfsman-Hopkins, J. Pruitt and A. Ruiz, The combinatorics of interval-vector polytopes, Electron. J. Combin. 20 (2013), P22, \href{https://arxiv.org/abs/1211.2039}{arXiv:1211.2039}.
+\end{thebibliography}\endgroup
+\end{document}
